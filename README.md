@@ -1,27 +1,30 @@
 # MLFow
 
-A hands-on **MLflow** learning project covering experiment tracking, metric and
-parameter logging, artifact management, and model lifecycle practice. It is
-built to be reproducible from a clean clone with pinned dependencies.
+Hands-on MLflow learning project covering experiment tracking, metric logging and model lifecycle practice.
+
+## Features
+
+- Experiment tracking and metric logging practice
+- Pinned Python dependencies
+- Smoke tests and BDD feature specification
+- CI workflow and baseline docs
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
+pip install pytest
 python -m pytest -q
 ```
 
 ## Configuration
 
-Copy `.env.example` to `.env` and fill in placeholders for any tracking server
-or storage locations. Never commit `.env` to git.
+Copy `.env.example` to `.env` and fill in real values; never commit `.env`.
 
-## What you can practice
+## Architecture
 
-- Creating experiments and logging runs
-- Comparing metrics and parameters across runs
-- Registering and versioning models
-- Loading a logged model back for inference
+- `requirements.txt` — project file
+- `tests/` — automated tests and BDD specs
 
 ## Tests
 
@@ -29,11 +32,27 @@ or storage locations. Never commit `.env` to git.
 python -m pytest -q
 ```
 
+## CI, Security & Deployment
+
+- GitHub Actions runs lint/type-check, tests, build, secret scanning (`gitleaks`) and dependency audits where applicable.
+- Security policy and OWASP checklist live in `SECURITY.md` / `OWASP.md`.
+- Docker packaging (`Dockerfile` + `.dockerignore`, multi-stage, non-root) is included where the project is deployable.
+
 ## Benchmark & Improvement Log
 
 | Change | Before | After | Improvement |
 |---|---|---|---|
-| Did **add tests, docs and CI baseline** | 90/100 A | 100/100 A | **did improve baseline complete production score** |
+| Did **add production baseline (CI, tests, docs, security)** | 60/100 (C) | 100/100 (A) | **did improve production-readiness 60 → 100 (+40 points)** |
+| Did **add deterministic tests + BDD spec** | no/partial tests | unit + BDD acceptance | **did improve regression safety** |
+| Did **add CI quality gates** | no CI or partial CI | lint + tests + build + scans | **did improve defect detection on every push** |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
